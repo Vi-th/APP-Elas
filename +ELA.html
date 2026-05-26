@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>+ELA</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4857A;
+    --bg2: #F08080;
+    --card-bg: #E86060;
+    --card-bg2: #C94F4F;
+    --border-outer: #F5C842;
+    --border-inner: #C8A0E8;
+    --text-light: #fff;
+    --text-dark: #8B1A1A;
+    --text-mid: #C94F4F;
+    --pill-bg: #E06060;
+    --pill-hover: #D05050;
+    --nav-bg: #F9C9B8;
+    --nav-icon: #C94F4F;
+    --nav-active: #C94F4F;
+    --cal-bg: #fff;
+    --cal-text: #C94F4F;
+    --cal-header: #C94F4F;
+    --mood-bg: #F5C9B8;
+    --drop-red: #E84444;
+    --drop-empty: #E8B8B8;
+    --tag-bg: #D86060;
+    --section-title: #fff;
+    --search-bg: #fff;
+    --search-border: #C94F4F;
+    --item-bg: #E87070;
+    --today-bg: #C94F4F;
+    --today-text: #fff;
+    --star-color: #F5C842;
+    --header-bg: #F9C9B8;
+    --logo-color: #fff;
+    --avatar-bg: #C8A0E8;
+    --settings-btn: #E87070;
+  }
+  .dark {
+    --bg: #3B0A6E;
+    --bg2: #2E0858;
+    --card-bg: #5B1F9E;
+    --card-bg2: #4A1580;
+    --border-outer: #F5C842;
+    --border-inner: #9B6ED0;
+    --text-light: #fff;
+    --text-dark: #E8C8FF;
+    --text-mid: #C8A0E8;
+    --pill-bg: #5B1F9E;
+    --pill-hover: #4A1580;
+    --nav-bg: #2E0858;
+    --nav-icon: #C8A0E8;
+    --nav-active: #F5C842;
+    --cal-bg: #4A1580;
+    --cal-text: #E8C8FF;
+    --cal-header: #E8C8FF;
+    --mood-bg: #4A1580;
+    --drop-red: #E84444;
+    --drop-empty: #6B3A9E;
+    --tag-bg: #4A1580;
+    --section-title: #fff;
+    --search-bg: #4A1580;
+    --search-border: #C8A0E8;
+    --item-bg: #5B1F9E;
+    --today-bg: #C8A0E8;
+    --today-text: #2E0858;
+    --star-color: #F5C842;
+    --header-bg: #2E0858;
+    --logo-color: #fff;
+    --avatar-bg: #7B40C0;
+    --settings-btn: #5B1F9E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #1a0030;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .phone-frame {
+    width: 390px;
+    height: 780px;
+    background: var(--bg);
+    border-radius: 40px;
+    border: 4px solid var(--border-outer);
+    outline: 3px solid var(--border-inner);
+    outline-offset: 2px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s;
+  }
+
+  /* SCREENS */
+  .screen { display: none; flex-direction: column; height: 100%; }
+  .screen.active { display: flex; }
+
+  /* NAV BAR */
+  .nav-bar {
+    background: var(--nav-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 0 10px;
+    border-radius: 28px 28px 0 0;
+    margin-top: auto;
+    flex-shrink: 0;
+    border-top: 2px solid var(--border-inner);
+  }
+  .nav-btn {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.2); }
+  .nav-btn svg { width: 26px; height: 26px; }
+  .nav-btn.active { background: rgba(255,255,255,0.3); }
+
+  /* SCROLLABLE CONTENT */
+  .scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .scroll-content::-webkit-scrollbar { display: none; }
+
+  /* ===== HOME SCREEN ===== */
+  .home-header {
+    background: var(--card-bg);
+    border-radius: 18px;
+    margin: 12px 14px 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .home-header-text {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .home-header-text strong { font-weight: 800; }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 14px 10px;
+  }
+
+  .card-ciclo {
+    background: var(--card-bg2);
+    border-radius: 18px;
+    padding: 12px;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .card-label {
+    color: var(--text-light);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .drops-row {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .drop {
+    width: 22px; height: 28px;
+  }
+
+  .cal-card {
+    background: var(--cal-bg);
+    border-radius: 18px;
+    padding: 10px;
+    border: 2px solid var(--card-bg2);
+  }
+  .cal-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .cal-year {
+    background: var(--today-bg);
+    color: var(--today-text);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .cal-month {
+    color: var(--cal-header);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .cal-days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 2px;
+  }
+  .cal-days-header span {
+    font-size: 8px;
+    color: var(--cal-header);
+    font-weight: 700;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    text-align: center;
+  }
+  .cal-day {
+    font-size: 9px;
+    padding: 2px 0;
+    border-radius: 50%;
+    color: var(--cal-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cal-day.today {
+    background: var(--today-bg);
+    color: var(--today-text);
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: auto;
+    font-size: 9px;
+  }
+  .cal-day.star::after {
+    content: '⭐';
+    font-size: 12px;
+    display: block;
+    line-height: 1;
+  }
+  .cal-day.star span { display: none; }
+
+  .mood-card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin: 0 14px 10px;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .mood-emojis {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .mood-emojis span:hover { transform: scale(1.3); display: inline-block; }
+
+  .home-char-bubble {
+    margin: 0 14px 8px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .bubble-text {
+    background: var(--nav-bg);
+    border-radius: 18px 18px 18px 4px;
+    padding: 12px 14px;
+    color: var(--text-mid);
+    font-size: 13px;
+    line-height: 1.4;
+    max-width: 200px;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .bubble-text strong { font-weight: 800; color: var(--text-dark); }
+
+  /* ===== CYCLE DETAIL SCREEN ===== */
+  .cycle-week-bar {
+    background: var(--nav-bg);
+    display: flex;
+    align-items: center;
+    padding: 8px 14px;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-shrink: 0;
+  }
+  .week-day {
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 40px;
+    gap: 2px;
+  }
+  .week-day-label {
+    font-size: 10px;
+    color: var(--text-mid);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .week-day-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-light);
+    background: var(--card-bg2);
+    cursor: pointer;
+  }
+  .week-day-num.today-dot {
+    background: var(--today-bg);
+    border: 3px solid var(--border-outer);
+    transform: scale(1.2);
+  }
+
+  .cycle-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--border-inner);
+    background: linear-gradient(180deg, #E8C0FF 0%, var(--bg) 45%);
+    padding: 20px 20px 0;
+  }
+  .dark .cycle-main {
+    background: linear-gradient(180deg, #5B1F9E 0%, var(--bg) 45%);
+  }
+
+  .big-drop-container {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .big-drop-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    text-align: center;
+    color: var(--today-bg);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .big-drop-sub {
+    position: absolute;
+    bottom: 22%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--today-bg);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cycle-cards-row {
+    background: var(--bg);
+    width: 100%;
+    flex: 1;
+    padding: 16px 14px;
+    border-radius: 24px 24px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    align-content: start;
+  }
+  .cycle-mini-card {
+    background: var(--nav-bg);
+    border-radius: 16px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .cycle-mini-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-mid);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .cycle-mini-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-mid);
+  }
+
+  /* ===== BODY / LEARN SCREENS ===== */
+  .page-title {
+    background: var(--card-bg);
+    margin: 12px 14px 10px;
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .page-title-text {
+    color: var(--text-light);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .search-bar {
+    margin: 0 14px 12px;
+    background: var(--search-bg);
+    border: 2px solid var(--search-border);
+    border-radius: 22px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .search-text {
+    color: #aaa;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .menu-item {
+    background: var(--item-bg);
+    margin: 0 14px 8px;
+    border-radius: 22px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .menu-item:hover { filter: brightness(1.1); }
+  .menu-item-text {
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    flex: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .menu-item-sub {
+    font-size: 11px;
+    color: #FFD0C0;
+    font-weight: 600;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .arrow-right {
+    color: var(--text-light);
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .menu-item-icon {
+    width: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== SETTINGS SCREEN ===== */
+  .settings-header {
+    background: var(--header-bg);
+    padding: 14px 20px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .settings-title {
+    color: var(--text-mid);
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .settings-gear {
+    width: 36px; height: 36px;
+    background: var(--settings-btn);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .profile-card {
+    background: var(--avatar-bg);
+    margin: 0 14px 16px;
+    border-radius: 22px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar-circle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .profile-name {
+    color: var(--text-light);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .profile-user {
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .settings-item {
+    background: var(--nav-bg);
+    margin: 0 14px 8px;
+    border-radius: 22px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+  .settings-item:hover { filter: brightness(0.95); }
+  .settings-item-text {
+    color: var(--text-mid);
+    font-size: 15px;
+    font-weight: 700;
+    flex: 1;
+  }
+  .settings-icon {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== LOGO SCREEN ===== */
+  .splash-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 20px;
+    cursor: pointer;
+  }
+  .logo-bg {
+    width: 160px; height: 160px;
+    background: var(--bg);
+    border-radius: 36px;
+    border: 5px solid var(--border-outer);
+    outline: 4px solid var(--border-inner);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .logo-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 72px;
+    color: var(--logo-color);
+    text-shadow: 3px 3px 0 rgba(200,80,80,0.3);
+    line-height: 1;
+    user-select: none;
+  }
+  .logo-plus {
+    font-family: 'Nunito', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    position: absolute;
+    top: 22px;
+    left: 26px;
+    color: var(--logo-color);
+  }
+  .splash-tap {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .logo-bar {
+    display: flex;
+    gap: 6px;
+    margin-top: -10px;
+  }
+  .logo-bar-seg {
+    height: 4px;
+    border-radius: 2px;
+  }
+
+  /* FIGURE SVGs */
+  .fig { flex-shrink: 0; }
+
+  /* Misc */
+  .screen-title-bar {
+    background: var(--header-bg);
+    padding: 12px 20px 8px;
+    flex-shrink: 0;
+  }
+  .screen-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-mid);
+  }
+
+  /* FADE IN */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .screen.active { animation: fadeIn 0.25s ease; }
+</style>
+</head>
+<body>
+<div class="phone-frame" id="app">
+
+  <!-- ===== SPLASH ===== -->
+  <div class="screen active" id="screen-splash">
+    <div class="splash-screen" onclick="goTo('screen-home')">
+      <div class="logo-bg">
+        <span class="logo-plus">+</span>
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <text x="18" y="95" font-family="Dancing Script, cursive" font-size="96" font-weight="700" fill="white" opacity="0.25">E</text>
+          <text x="14" y="92" font-family="Dancing Script, cursive" font-size="96" font-weight="700" fill="white">E</text>
+        </svg>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'Dancing Script',cursive;font-size:36px;color:white;font-weight:700">+Ela</div>
+        <div class="logo-bar" style="justify-content:center;margin-top:4px">
+          <div class="logo-bar-seg" style="width:48px;background:white;opacity:0.9"></div>
+          <div class="logo-bar-seg" style="width:24px;background:#F5C842"></div>
+          <div class="logo-bar-seg" style="width:24px;background:#C8A0E8"></div>
+          <div class="logo-bar-seg" style="width:24px;background:#F08080;opacity:0.8"></div>
+        </div>
+      </div>
+      <div class="splash-tap">Toque para entrar</div>
+    </div>
+  </div>
+
+  <!-- ===== HOME ===== -->
+  <div class="screen" id="screen-home">
+    <div class="scroll-content">
+
+      <!-- Header banner -->
+      <div class="home-header">
+        <!-- Woman with book SVG -->
+        <svg class="fig" width="60" height="80" viewBox="0 0 60 80">
+          <ellipse cx="30" cy="18" rx="13" ry="14" fill="#F5C9A0"/>
+          <rect x="17" y="30" width="26" height="32" rx="8" fill="#F0E8D8"/>
+          <rect x="10" y="35" width="14" height="10" rx="4" fill="#F0E8D8"/>
+          <rect x="36" y="35" width="14" height="10" rx="4" fill="#F0E8D8"/>
+          <rect x="8" y="38" width="18" height="14" rx="3" fill="#2C4A3E" opacity="0.85"/>
+          <rect x="10" y="38" width="14" height="14" rx="2" fill="#3A5C50" opacity="0.9"/>
+          <rect x="12" y="40" width="10" height="10" rx="1" fill="#4A7060" opacity="0.6"/>
+          <path d="M22 12 Q30 2 38 12" fill="#3D2010" opacity="0.9"/>
+          <ellipse cx="30" cy="12" rx="14" ry="6" fill="#5A300A" opacity="0.7"/>
+          <circle cx="25" cy="18" r="1.5" fill="#3D2010"/>
+          <circle cx="35" cy="18" r="1.5" fill="#3D2010"/>
+          <path d="M27 24 Q30 26 33 24" stroke="#C47E5A" fill="none" stroke-width="1.5"/>
+          <rect x="20" y="62" width="8" height="16" rx="4" fill="#F5C9A0"/>
+          <rect x="32" y="62" width="8" height="16" rx="4" fill="#F5C9A0"/>
+        </svg>
+        <div class="home-header-text">
+          Dignidade sexual e<br><strong>conhecimento</strong> de<br>opções mais ecológicas
+        </div>
+      </div>
+
+      <!-- Grid: ciclo + calendário -->
+      <div class="home-grid">
+        <div class="card-ciclo">
+          <div class="card-label">Meu Ciclo</div>
+          <div class="drops-row" id="drops-home">
+            <!-- drops rendered by JS -->
+          </div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-header-row">
+            <span class="cal-year">2026</span>
+            <span class="cal-month">MAIO</span>
+          </div>
+          <div class="cal-days-header">
+            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+          </div>
+          <div class="cal-grid" id="cal-home"></div>
+        </div>
+      </div>
+
+      <!-- Mood -->
+      <div class="mood-card">
+        <div class="card-label" style="text-align:left;margin-bottom:6px">Meu Humor</div>
+        <div class="mood-emojis">
+          <span title="Apaixonada">😍</span>
+          <span title="Animada">😆</span>
+          <span title="Feliz">😁</span>
+          <span title="Pensativa">🤔</span>
+          <span title="Cansada">😴</span>
+          <span title="Triste">😔</span>
+          <span title="Chorosa">😢</span>
+          <span title="Com raiva">😤</span>
+        </div>
+      </div>
+
+      <!-- Character bubble -->
+      <div class="home-char-bubble">
+        <!-- Black woman with braids SVG -->
+        <svg class="fig" width="70" height="100" viewBox="0 0 70 100">
+          <ellipse cx="35" cy="24" rx="15" ry="16" fill="#6B3A1F"/>
+          <rect x="20" y="38" width="30" height="35" rx="10" fill="#2A1A08"/>
+          <path d="M20 43 Q12 46 14 56 Q16 64 22 62" fill="#6B3A1F"/>
+          <path d="M50 43 Q58 46 56 56 Q54 64 48 62" fill="#6B3A1F"/>
+          <!-- braids -->
+          <path d="M22 16 Q18 8 20 2 Q22 8 24 16" fill="#3D2010"/>
+          <path d="M26 14 Q24 4 27 0 Q28 6 28 14" fill="#3D2010"/>
+          <path d="M30 13 Q30 2 33 0 Q33 6 32 13" fill="#3D2010"/>
+          <path d="M34 14 Q36 4 38 2 Q37 8 36 14" fill="#3D2010"/>
+          <path d="M38 16 Q42 6 44 4 Q42 10 40 18" fill="#3D2010"/>
+          <circle cx="30" cy="22" r="2" fill="#1A0A00"/>
+          <circle cx="40" cy="22" r="2" fill="#1A0A00"/>
+          <path d="M32 28 Q35 30 38 28" stroke="#8B4513" fill="none" stroke-width="1.5"/>
+          <circle cx="34" cy="18" r="4" fill="#C8922A" opacity="0.6"/>
+          <path d="M24 72 Q22 80 24 96" stroke="#6B3A1F" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M46 72 Q48 80 46 96" stroke="#6B3A1F" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="bubble-text">
+          Dignidade sexual e <strong>conhecimento</strong> de opções mais ecológicas
+        </div>
+      </div>
+
+    </div>
+    <nav class="nav-bar">
+      <button class="nav-btn active" onclick="goTo('screen-home')" title="Início">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-active)" stroke-width="2.5" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </button>
+      <button class="nav-btn" onclick="goTo('screen-profile')" title="Perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="nav-btn" onclick="toggleTheme()" title="Tema" id="theme-btn-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+      </button>
+      <button class="nav-btn" onclick="goTo('screen-settings')" title="Config">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== CYCLE DETAIL ===== -->
+  <div class="screen" id="screen-profile">
+    <!-- Week bar -->
+    <div class="cycle-week-bar" id="week-bar"></div>
+
+    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+      <div class="cycle-main">
+        <!-- Big drop -->
+        <div class="big-drop-container">
+          <svg width="160" height="200" viewBox="0 0 160 200">
+            <path d="M80 10 C80 10 20 80 20 130 C20 165 47 190 80 190 C113 190 140 165 140 130 C140 80 80 10 80 10Z" fill="#F4857A" opacity="0.4"/>
+            <path d="M80 18 C80 18 26 85 26 132 C26 162 50 186 80 186 C110 186 134 162 134 132 C134 85 80 18 80 18Z" fill="#E06060" opacity="0.7"/>
+            <path d="M80 26 C80 26 32 90 32 134 C32 159 53 182 80 182 C107 182 128 159 128 134 C128 90 80 26 80 26Z" fill="#C94F4F"/>
+          </svg>
+          <div class="big-drop-text">1°<br>Dia</div>
+          <div class="big-drop-sub">da menstruação</div>
+        </div>
+      </div>
+
+      <div class="cycle-cards-row">
+        <div class="cycle-mini-card">
+          <div class="cycle-mini-label">Previsão de sintomas</div>
+          <!-- tired woman icon -->
+          <svg width="44" height="54" viewBox="0 0 44 54">
+            <ellipse cx="22" cy="14" rx="10" ry="11" fill="#F5C9A0"/>
+            <rect x="12" y="24" width="20" height="22" rx="7" fill="#E89898"/>
+            <circle cx="18" cy="14" r="1.5" fill="#3D2010"/>
+            <circle cx="26" cy="14" r="1.5" fill="#3D2010"/>
+            <path d="M19 18 Q22 16 25 18" stroke="#C47E5A" fill="none" stroke-width="1.5"/>
+            <path d="M16 11 Q18 8 22 9 Q26 8 28 11" fill="#5A300A" opacity="0.7"/>
+            <!-- battery low -->
+            <rect x="28" y="8" width="12" height="7" rx="1.5" fill="none" stroke="#E84444" stroke-width="1.5"/>
+            <rect x="40" y="10" width="2" height="3" rx="0.5" fill="#E84444"/>
+            <rect x="29.5" y="9.5" width="3" height="4" rx="0.5" fill="#E84444"/>
+            <path d="M12 30 Q8 34 10 40" stroke="#F5C9A0" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+
+        <div class="cycle-mini-card">
+          <div class="cycle-mini-label">Adicione Sintomas</div>
+          <div style="font-size:28px;color:var(--text-mid);font-weight:800">+</div>
+          <div class="cycle-mini-num" style="font-size:12px;opacity:0">_</div>
+        </div>
+
+        <div class="cycle-mini-card">
+          <div class="cycle-mini-label">Dia do ciclo</div>
+          <div class="cycle-mini-num">1</div>
+          <svg width="28" height="36" viewBox="0 0 28 36">
+            <path d="M14 2 C14 2 4 14 4 22 C4 28 8.5 34 14 34 C19.5 34 24 28 24 22 C24 14 14 2 14 2Z" fill="var(--drop-red)" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <button class="nav-btn" onclick="goTo('screen-home')" title="Início">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </button>
+      <button class="nav-btn active" title="Perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-active)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="nav-btn" onclick="toggleTheme()" title="Tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+      </button>
+      <button class="nav-btn" onclick="goTo('screen-settings')" title="Config">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== MEU CORPO ===== -->
+  <div class="screen" id="screen-body">
+    <div class="screen-title-bar">
+      <div class="screen-title">MEU CORPO, MINHA SAÚDE</div>
+    </div>
+    <div class="scroll-content">
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span class="search-text">PESQUISAR DÚVIDAS...</span>
+      </div>
+
+      <!-- items with inline SVG figures -->
+      <div class="menu-item" onclick="">
+        <div class="menu-item-icon">
+          <svg width="36" height="40" viewBox="0 0 36 40">
+            <ellipse cx="18" cy="10" rx="9" ry="10" fill="#F5C9A0"/>
+            <rect x="9" y="19" width="18" height="18" rx="7" fill="#F0D8C0"/>
+            <path d="M14 28 Q10 26 10 22" stroke="#F5C9A0" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- pain lines -->
+            <path d="M20 22 Q24 20 26 24 Q24 28 20 26" fill="none" stroke="#E84444" stroke-width="1.5"/>
+            <path d="M22 20 L22 28" stroke="#E84444" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <path d="M8 5 Q9 1 13 3" stroke="#8B5010" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">MENSTRUAÇÃO - CICLO, TPM...</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div class="menu-item" onclick="">
+        <div class="menu-item-icon">
+          <svg width="36" height="40" viewBox="0 0 36 40">
+            <ellipse cx="18" cy="10" rx="9" ry="10" fill="#F5C9A0"/>
+            <rect x="9" y="19" width="18" height="20" rx="7" fill="#E8F0F8"/>
+            <!-- towel on head -->
+            <rect x="8" y="2" width="20" height="12" rx="8" fill="#E8F0F8" opacity="0.9"/>
+            <ellipse cx="18" cy="4" rx="12" ry="5" fill="#E8F0F8"/>
+            <circle cx="14" cy="10" r="1.5" fill="#3D2010"/>
+            <circle cx="22" cy="10" r="1.5" fill="#3D2010"/>
+            <!-- cream jar -->
+            <path d="M10 24 Q8 26 10 28 Q12 26 10 24" fill="#F5C9A0" opacity="0.8"/>
+            <rect x="10" y="28" width="8" height="6" rx="2" fill="#C8E0F8"/>
+            <path d="M26 20 Q30 22 28 28" stroke="#F5C9A0" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">AUTOCUIDADO - HIGIENE E BEM-ESTAR</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div class="menu-item" onclick="">
+        <div class="menu-item-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40">
+            <!-- condom -->
+            <ellipse cx="8" cy="20" rx="5" ry="14" fill="none" stroke="#6ABFE8" stroke-width="2"/>
+            <ellipse cx="8" cy="8" rx="4" ry="4" fill="#6ABFE8" opacity="0.5"/>
+            <!-- pill pack -->
+            <rect x="16" y="8" width="20" height="24" rx="4" fill="none" stroke="#9090E0" stroke-width="2"/>
+            <circle cx="22" cy="14" r="3" fill="#9090E0" opacity="0.5"/>
+            <circle cx="30" cy="14" r="3" fill="none" stroke="#9090E0" stroke-width="1.5"/>
+            <circle cx="22" cy="22" r="3" fill="none" stroke="#9090E0" stroke-width="1.5"/>
+            <circle cx="30" cy="22" r="3" fill="none" stroke="#9090E0" stroke-width="1.5"/>
+            <!-- no symbol -->
+            <circle cx="8" cy="32" r="6" fill="none" stroke="#E84444" stroke-width="2"/>
+            <line x1="4" y1="28" x2="12" y2="36" stroke="#E84444" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">CONTRACEPTIVOS - MÉTODOS E DÚVIDAS</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div class="menu-item" onclick="">
+        <div class="menu-item-icon">
+          <svg width="36" height="44" viewBox="0 0 36 44">
+            <ellipse cx="18" cy="10" rx="9" ry="9" fill="#5A300A"/>
+            <path d="M6 44 Q6 26 18 22 Q30 26 30 44" fill="#7B3A18"/>
+            <!-- pregnant belly -->
+            <ellipse cx="18" cy="36" rx="12" ry="10" fill="#6B3A1F" opacity="0.7"/>
+            <circle cx="14" cy="10" r="1.5" fill="#1A0A00"/>
+            <circle cx="22" cy="10" r="1.5" fill="#1A0A00"/>
+            <path d="M15 14 Q18 16 21 14" stroke="#8B4513" fill="none" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">GRAVIDEZ - SINAIS E DIREITOS</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div class="menu-item" onclick="">
+        <div class="menu-item-icon">
+          <svg width="36" height="44" viewBox="0 0 36 44">
+            <ellipse cx="18" cy="10" rx="9" ry="10" fill="#D4956A"/>
+            <rect x="9" y="19" width="18" height="20" rx="7" fill="#E07040"/>
+            <circle cx="14" cy="10" r="1.5" fill="#3D2010"/>
+            <circle cx="22" cy="10" r="1.5" fill="#3D2010"/>
+            <!-- plant -->
+            <path d="M6 38 Q4 28 10 26 Q8 34 14 36" fill="#4A8C40" opacity="0.9"/>
+            <path d="M6 38 Q2 30 0 22 Q6 26 8 34" fill="#3A7030" opacity="0.7"/>
+            <!-- globe -->
+            <circle cx="28" cy="38" r="6" fill="none" stroke="#4A8C40" stroke-width="1.5"/>
+            <path d="M22 38 Q28 34 34 38 Q28 42 22 38" fill="none" stroke="#4A8C40" stroke-width="1"/>
+            <line x1="28" y1="32" x2="28" y2="44" stroke="#4A8C40" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">SUSTENTABILIDADE FEMININA - O QUE É E COMO PRATICAR</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div style="height:16px"></div>
+    </div>
+
+    <nav class="nav-bar">
+      <button class="nav-btn" onclick="goTo('screen-home')" title="Início">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </button>
+      <button class="nav-btn active" title="Perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-active)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="nav-btn" onclick="toggleTheme()" title="Tema">
+        <svg id="theme-icon-body" viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+      </button>
+      <button class="nav-btn" onclick="goTo('screen-settings')" title="Config">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== APRENDENDO ===== -->
+  <div class="screen" id="screen-learn">
+    <div class="screen-title-bar">
+      <div class="screen-title">APRENDENDO SOBRE MIM E SOBRE O MUNDO</div>
+    </div>
+    <div class="scroll-content">
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span class="search-text">PESQUISAR DÚVIDAS...</span>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-icon">
+          <svg width="34" height="40" viewBox="0 0 34 40">
+            <ellipse cx="17" cy="10" rx="9" ry="10" fill="#F5C9A0"/>
+            <!-- acne -->
+            <circle cx="13" cy="8" r="1.5" fill="#E87070"/>
+            <circle cx="10" cy="12" r="1" fill="#E87070"/>
+            <!-- hand gesture thinking -->
+            <path d="M10 16 Q6 18 8 24 Q10 22 12 24" fill="#F5C9A0"/>
+            <path d="M12 14 Q8 8 12 4 Q15 2 18 6" fill="#5A300A" opacity="0.7"/>
+            <rect x="8" y="19" width="18" height="18" rx="7" fill="#E8B8A0"/>
+            <circle cx="13" cy="10" r="1.5" fill="#3D2010"/>
+            <circle cx="21" cy="10" r="1.5" fill="#3D2010"/>
+            <path d="M9 28 Q7 26 9 22" stroke="#F5C9A0" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">PUBERDADE - MUDANÇAS NO CORPO, HORMÔNIOS...</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-icon">
+          <svg width="34" height="44" viewBox="0 0 34 44">
+            <!-- outline woman -->
+            <ellipse cx="17" cy="10" rx="9" ry="10" fill="none" stroke="#E87070" stroke-width="1.5"/>
+            <path d="M8 20 Q8 40 17 40 Q26 40 26 20" fill="none" stroke="#E87070" stroke-width="1.5"/>
+            <!-- flower on body -->
+            <circle cx="17" cy="28" r="3" fill="none" stroke="#E87070" stroke-width="1"/>
+            <circle cx="17" cy="24" r="2" fill="#E87070" opacity="0.4"/>
+            <circle cx="21" cy="26" r="2" fill="#E87070" opacity="0.4"/>
+            <circle cx="13" cy="26" r="2" fill="#E87070" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">EDUCAÇÃO SEXUAL - ISTS E PROTEÇÃO</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-icon">
+          <svg width="36" height="44" viewBox="0 0 36 44">
+            <ellipse cx="18" cy="10" rx="9" ry="10" fill="#8B6240"/>
+            <rect x="10" y="19" width="18" height="20" rx="7" fill="#1E3A5F"/>
+            <!-- red cross on jacket -->
+            <rect x="15" y="22" width="6" height="2" fill="#E84444"/>
+            <rect x="17" y="20" width="2" height="6" fill="#E84444"/>
+            <circle cx="14" cy="10" r="1.5" fill="#1A0A00"/>
+            <circle cx="22" cy="10" r="1.5" fill="#1A0A00"/>
+            <path d="M15 14 Q18 16 21 14" stroke="#8B4513" fill="none" stroke-width="1.5"/>
+            <path d="M10 28 Q6 30 8 36" stroke="#8B6240" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">DIREITOS DA MULHER - ENTENDA SEUS DIREITOS E COMO ACIONÁ-LOS</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-icon">
+          <svg width="36" height="44" viewBox="0 0 36 44">
+            <ellipse cx="18" cy="10" rx="9" ry="10" fill="#D4956A"/>
+            <rect x="9" y="19" width="18" height="20" rx="7" fill="#E07040"/>
+            <circle cx="14" cy="10" r="1.5" fill="#3D2010"/>
+            <circle cx="22" cy="10" r="1.5" fill="#3D2010"/>
+            <!-- money bag -->
+            <circle cx="28" cy="34" r="7" fill="#E84470" opacity="0.8"/>
+            <text x="24" y="38" font-size="10" fill="white" font-weight="800">$</text>
+            <!-- wings -->
+            <path d="M21 32 Q18 28 20 24 Q22 28 24 30" fill="#E84470" opacity="0.5"/>
+            <path d="M35 32 Q38 28 36 24 Q34 28 32 30" fill="#E84470" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">FUTURO E INDEPENDÊNCIA - EDUCAÇÃO FINANCEIRA BÁSICA, CURSOS GRATUITOS...</div>
+        <div class="arrow-right">›</div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-icon">
+          <svg width="36" height="40" viewBox="0 0 36 40">
+            <!-- medal -->
+            <circle cx="14" cy="28" r="8" fill="#F5C842" opacity="0.9"/>
+            <text x="10" y="32" font-size="10" fill="#8B6010" font-weight="800">1</text>
+            <rect x="12" y="10" width="4" height="18" fill="#4A90D9" opacity="0.8"/>
+            <path d="M6 10 L14 14 L22 10 L14 4Z" fill="#4A90D9" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="menu-item-text">GAMIFICAÇÃO - CONQUISTAS, MEDALHAS E TRILHAS</div>
+        <div class="arrow-right">›</div>
+        <div style="width:100%">
+          <div class="menu-item-sub">"VOCÊ COMPLETOU 3 APRENDIZADOS!"</div>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+    </div>
+    <nav class="nav-bar">
+      <button class="nav-btn" onclick="goTo('screen-home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </button>
+      <button class="nav-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-active)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="nav-btn" onclick="toggleTheme()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+      </button>
+      <button class="nav-btn" onclick="goTo('screen-settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== SETTINGS ===== -->
+  <div class="screen" id="screen-settings">
+    <div class="settings-header">
+      <div class="settings-title">CONFIGURAÇÕES</div>
+      <div class="settings-gear">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </div>
+    </div>
+
+    <div class="scroll-content" style="padding-top:10px">
+      <div class="profile-card">
+        <div class="avatar-circle">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div>
+          <div class="profile-name">Cathiyuskaeverymath</div>
+          <div class="profile-user">@every_forever</div>
+        </div>
+      </div>
+
+      <div class="settings-item">
+        <div class="settings-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#F5C842"/><path d="M8 6a1 1 0 000-2" fill="#F5C842"/><rect x="10" y="2" width="4" height="3" rx="1" fill="#F5C842"/><circle cx="17" cy="6" r="4" fill="#F5C842" opacity="0.5"/></svg>
+        </div>
+        <div class="settings-item-text">Lembretes</div>
+        <div class="arrow-right" style="color:var(--text-mid)">›</div>
+      </div>
+
+      <div class="settings-item">
+        <div class="settings-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div class="settings-item-text">Widget</div>
+        <div class="arrow-right" style="color:var(--text-mid)">›</div>
+      </div>
+
+      <div class="settings-item">
+        <div class="settings-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div class="settings-item-text">Ajuda no app</div>
+        <div class="arrow-right" style="color:var(--text-mid)">›</div>
+      </div>
+
+      <div class="settings-item">
+        <div class="settings-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <div class="settings-item-text">Idioma</div>
+        <div class="arrow-right" style="color:var(--text-mid)">›</div>
+      </div>
+
+      <div class="settings-item" onclick="goTo('screen-cycle-full')">
+        <div class="settings-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <path d="M12 2 C12 2 5 8 5 14 C5 18 8 22 12 22 C16 22 19 18 19 14 C19 8 12 2 12 2Z" fill="#E84444" opacity="0.5"/>
+            <circle cx="9" cy="12" r="3" fill="white" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="settings-item-text">Meu ciclo</div>
+        <div class="arrow-right" style="color:var(--text-mid)">›</div>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <button class="nav-btn" onclick="goTo('screen-home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </button>
+      <button class="nav-btn" onclick="goTo('screen-profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="nav-btn" onclick="toggleTheme()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+      </button>
+      <button class="nav-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-active)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== CYCLE FULL (from settings) ===== -->
+  <div class="screen" id="screen-cycle-full">
+    <div class="screen-title-bar" style="display:flex;align-items:center;gap:10px">
+      <button onclick="goTo('screen-settings')" style="background:none;border:none;cursor:pointer;color:var(--text-mid);font-size:20px">‹</button>
+      <div class="screen-title">MEU CICLO</div>
+    </div>
+    <div class="scroll-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1">
+      <!-- Calendar full -->
+      <div style="background:var(--cal-bg);border-radius:20px;padding:16px;margin:16px;width:calc(100% - 28px);border:2px solid var(--card-bg2)">
+        <div class="cal-header-row" style="margin-bottom:10px">
+          <span class="cal-year" style="font-size:13px;padding:4px 10px">2026</span>
+          <span class="cal-month" style="font-size:14px">MAIO</span>
+        </div>
+        <div class="cal-days-header" style="margin-bottom:4px">
+          <span style="font-size:10px;color:var(--cal-header);font-weight:700">D</span>
+          <span style="font-size:10px;color:var(--cal-header);font-weight:700">S</span>
+          <span style="font-size:10px;color:var(--cal-header);font-weight:700">T</span>
+          <span style="font-size:10px;color:var(--cal-header);font-weight:700">Q</span>
+          <span style="font-size:10px;color:var(--cal-header);font-weight:700">Q</span>
+          <span style="font-size:10px;color:var(--cal-header);font-weight:700">S</span>
+          <span style="font-size:10px;color:var(--cal-header);font-weight:700">S</span>
+        </div>
+        <div class="cal-grid" id="cal-full" style="gap:3px"></div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <button class="nav-btn" onclick="goTo('screen-home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </button>
+      <button class="nav-btn" onclick="goTo('screen-profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="nav-btn" onclick="toggleTheme()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-icon)" stroke-width="2.5" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+      </button>
+      <button class="nav-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--nav-active)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </nav>
+  </div>
+
+</div>
+
+<!-- Bottom nav panel to switch main sections -->
+<div style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:100">
+  <button onclick="goTo('screen-home')" style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);border-radius:20px;color:white;font-family:Nunito,sans-serif;font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer;">Home</button>
+  <button onclick="goTo('screen-profile')" style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);border-radius:20px;color:white;font-family:Nunito,sans-serif;font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer;">Ciclo</button>
+  <button onclick="goTo('screen-body')" style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);border-radius:20px;color:white;font-family:Nunito,sans-serif;font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer;">Corpo</button>
+  <button onclick="goTo('screen-learn')" style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);border-radius:20px;color:white;font-family:Nunito,sans-serif;font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer;">Aprender</button>
+  <button onclick="goTo('screen-settings')" style="background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);border-radius:20px;color:white;font-family:Nunito,sans-serif;font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer;">Config</button>
+</div>
+
+<script>
+let isDark = false;
+
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function toggleTheme() {
+  isDark = !isDark;
+  document.getElementById('app').className = isDark ? 'phone-frame dark' : 'phone-frame';
+}
+
+// Build drops
+function buildDrops(containerId, filled, total) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const isFilled = i < filled;
+    c.innerHTML += `<svg class="drop" viewBox="0 0 22 28" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11 2 C11 2 3 10 3 18 C3 23 6.5 26 11 26 C15.5 26 19 23 19 18 C19 10 11 2 11 2Z" fill="${isFilled ? '#E84444' : 'rgba(255,255,255,0.25)'}"/>
+    </svg>`;
+  }
+}
+
+// Build calendar (May 2026, starts Thursday = day index 4)
+function buildCal(containerId, bigCells) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  const startDay = 4; // Thursday
+  const days = 31;
+  const today = 26;
+  const star = 15;
+  let html = '';
+  for (let i = 0; i < startDay; i++) html += `<div class="cal-day"></div>`;
+  for (let d = 1; d <= days; d++) {
+    if (d === star) {
+      html += `<div class="cal-day star"><span>${d}</span></div>`;
+    } else if (d === today) {
+      html += `<div class="cal-day today"><span>${d}</span></div>`;
+    } else {
+      html += `<div class="cal-day"><span>${d}</span></div>`;
+    }
+  }
+  c.innerHTML = html;
+  if (bigCells) {
+    c.querySelectorAll('.cal-day').forEach(el => el.style.fontSize = '11px');
+  }
+}
+
+// Build week bar for cycle screen
+function buildWeekBar() {
+  const days = ['dom','seg','ter','qua','qui','sex','sáb'];
+  // Hoje é 26/Mai/2026 = terça
+  const todayIdx = 2; // ter
+  const nums = [25, 26, 27, 28, 29, 30, 31];
+  const bar = document.getElementById('week-bar');
+  if (!bar) return;
+  bar.innerHTML = `<div class="week-day"><div class="week-day-label" style="color:transparent">_</div><div class="week-day-num" style="background:transparent;color:var(--text-mid);font-size:11px">30</div></div>`;
+  days.forEach((day, i) => {
+    const isToday = i === todayIdx;
+    bar.innerHTML += `<div class="week-day">
+      <div class="week-day-label" style="color:${isToday ? 'var(--border-outer)' : 'var(--text-mid)'}">${isToday ? 'HOJE' : day.toUpperCase()}</div>
+      <div class="week-day-num ${isToday ? 'today-dot' : ''}">${nums[i]}</div>
+    </div>`;
+  });
+}
+
+// Init
+buildDrops('drops-home', 3, 6);
+buildCal('cal-home', false);
+buildCal('cal-full', true);
+buildWeekBar();
+</script>
+</body>
+</html>
